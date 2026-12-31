@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 2027 Challenge | Sangeeta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff5f8 0%, #ffd6e4 50%, #ffb3c6 100%);
+      color: #4a1020;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    #hearts-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Main White Card */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      background: #ffffff;
+      border: 3px solid #ff4d6d;
+      border-radius: 28px;
+      padding: 45px 38px 42px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(217, 4, 41, 0.16), 0 0 0 8px rgba(255, 255, 255, 0.55);
+      animation: fadeInUp 0.65s ease forwards;
+      margin-top: 40px;
+    }
+
+    /* Cute Top Panda Mascot */
+    .panda-top {
+      width: 128px;
+      height: auto;
+      margin: -98px auto 8px;
+      display: block;
+      filter: drop-shadow(0 8px 12px rgba(217, 4, 41, 0.18));
+      animation: bounceSlow 3s ease-in-out infinite;
+    }
+
+    /* Corner Peeking Panda */
+    .panda-corner {
+      position: absolute;
+      bottom: -14px;
+      right: 18px;
+      width: 88px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(90deg, #ff4d6d, #d90429);
+      border-radius: 50px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(217, 4, 41, 0.25);
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      color: #d90429;
+      text-shadow: 2px 2px 0px #ffe5ec;
+    }
+
+    .story-box {
+      background: #fff5f8;
+      border: 2px dashed #ff758f;
+      border-radius: 18px;
+      padding: 24px 24px;
+      margin-bottom: 24px;
+      line-height: 1.85;
+      font-size: 1.03rem;
+      color: #4a1020;
+    }
+
+    .story-box strong {
+      color: #d90429;
+      font-weight: 600;
+    }
+
+    .warning {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #c9184a;
+      margin-bottom: 26px;
+      background: #ffe5ec;
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 50px;
+    }
+
+    .btn-start {
+      display: inline-block;
+      padding: 16px 42px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff4d6d, #d90429);
+      border: 2px solid #ffffff;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(217, 4, 41, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn-start:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(217, 4, 41, 0.5);
+    }
+
+    .btn-start:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* NAME INPUT + ROLE SELECTION CHART */
+    .name-input-box {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .name-label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #d90429;
+      margin-bottom: 10px;
+    }
+
+    .name-input {
+      width: 100%;
+      max-width: 420px;
+      display: block;
+      margin: 0 auto;
+      padding: 14px 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #4a1020;
+      background: #fff5f8;
+      border: 2.5px solid #ff85a1;
+      border-radius: 50px;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .name-input:focus {
+      border-color: #d90429;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.18);
+    }
+
+    .name-input::placeholder {
+      color: #b56576;
+    }
+
+    .name-hint {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #a4133c;
+      background: #ffe5ec;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+
+    .role-subtitle {
+      font-size: 1rem;
+      color: #7d2940;
+      margin: 14px 0 18px;
+    }
+
+    .role-chart {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .role-card {
+      background: #fff5f8;
+      border: 2.5px solid #ffb3c6;
+      border-radius: 20px;
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .role-card:hover {
+      border-color: #ff4d6d;
+      background: #ffe5ec;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(255, 77, 109, 0.18);
+    }
+
+    .role-card.selected {
+      background: linear-gradient(145deg, #ff4d6d, #d90429);
+      border-color: #a4133c;
+      color: #ffffff;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(217, 4, 41, 0.35);
+    }
+
+    .role-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+
+    .role-desc {
+      font-size: 0.84rem;
+      opacity: 0.88;
+      line-height: 1.4;
+    }
+
+    .role-card.selected .role-desc {
+      color: #ffe5ec;
+    }
+
+    .role-error-msg {
+      min-height: 24px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #d90429;
+      margin-bottom: 18px;
+    }
+
+    /* QUIZ SCREEN */
+    .quiz-top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #c9184a;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #ffe5ec;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 1px solid #ffb3c6;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #ff758f, #d90429);
+      border-radius: 50px;
+      transition: width 0.4s ease;
+    }
+
+    .question-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      color: #4a1020;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .challenge-options {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 20px;
+      background: #fff5f8;
+      border: 2.5px solid #ffb3c6;
+      border-radius: 16px;
+      color: #4a1020;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #ff4d6d;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .option-btn:hover:not(:disabled):not(.locked-dodge) {
+      background: #ffe5ec;
+      border-color: #ff4d6d;
+      transform: translateY(-2px);
+    }
+
+    .option-btn.correct {
+      background: #e6fcf0;
+      border-color: #20bf6b;
+      color: #126b3b;
+    }
+
+    .option-btn.correct .option-letter {
+      background: #20bf6b;
+    }
+
+    .option-btn.wrong {
+      background: #ffe3e6;
+      border-color: #d90429;
+      color: #a4133c;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: #d90429;
+    }
+
+    .option-btn.locked-dodge {
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .feedback-msg {
+      margin-top: 18px;
+      min-height: 28px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* RESULT SCREEN */
+    .score-circle {
+      width: 125px;
+      height: 125px;
+      margin: 10px auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d6d, #d90429);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      box-shadow: 0 10px 25px rgba(217, 4, 41, 0.3);
+      border: 4px solid #ffe5ec;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-small {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* MUSIC / YOUTUBE SONG BOX */
+    .music-box {
+      background: #ffe5ec;
+      border: 2px solid #ff758f;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .music-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #d90429;
+      margin-bottom: 12px;
+    }
+
+    .yt-frame {
+      width: 100%;
+      max-width: 440px;
+      height: 230px;
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      margin-bottom: 12px;
+    }
+
+    .btn-yt-link {
+      display: inline-block;
+      padding: 10px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #d90429;
+      background: #ffffff;
+      border: 2px solid #ff4d6d;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-yt-link:hover {
+      background: #ff4d6d;
+      color: #ffffff;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shakeCard 0.35s ease;
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 36px 20px 55px;
+      }
+      .panda-top {
+        width: 108px;
+        margin-top: -86px;
+      }
+      .panda-corner {
+        width: 70px;
+        right: 12px;
+      }
+      .role-chart {
+        grid-template-columns: 1fr;
+      }
+      .story-box {
+        font-size: 0.95rem;
+        padding: 18px 14px;
+      }
+      .yt-frame {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="hearts-bg"></canvas>
+
+  <!-- SCREEN 1: INTRO PAGE -->
+  <div class="container" id="intro-page">
+    <svg class="panda-top" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Panda Holding Heart">
+      <circle cx="48" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="152" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="48" cy="46" r="11" fill="#ff85a1"/>
+      <circle cx="152" cy="46" r="11" fill="#ff85a1"/>
+      <ellipse cx="100" cy="142" rx="52" ry="38" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="64" cy="170" rx="18" ry="12" fill="#2b2126"/>
+      <ellipse cx="136" cy="170" rx="18" ry="12" fill="#2b2126"/>
+      <ellipse cx="100" cy="84" rx="60" ry="50" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="74" cy="82" rx="17" ry="20" transform="rotate(-18 74 82)" fill="#2b2126"/>
+      <ellipse cx="126" cy="82" rx="17" ry="20" transform="rotate(18 126 82)" fill="#2b2126"/>
+      <circle cx="76" cy="80" r="6" fill="#ffffff"/>
+      <circle cx="124" cy="80" r="6" fill="#ffffff"/>
+      <circle cx="78" cy="78" r="2.2" fill="#ff4d6d"/>
+      <circle cx="126" cy="78" r="2.2" fill="#ff4d6d"/>
+      <ellipse cx="55" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="145" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="100" cy="96" rx="7" ry="5" fill="#2b2126"/>
+      <path d="M90 105 Q100 114 110 105" fill="none" stroke="#2b2126" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="60" cy="138" rx="18" ry="12" transform="rotate(28 60 138)" fill="#2b2126"/>
+      <ellipse cx="140" cy="138" rx="18" ry="12" transform="rotate(-28 140 138)" fill="#2b2126"/>
+      <path d="M100 162 C100 162 72 144 72 126 C72 116 80 110 89 110 C95 110 98 114 100 118 C102 114 105 110 111 110 C120 110 128 116 128 126 C128 144 100 162 100 162 Z" fill="#e63946" stroke="#ffffff" stroke-width="2.5"/>
+    </svg>
+
+    <div class="badge">Invitation Only • 2027</div>
+    <h1>The Trial of 2027</h1>
+
+    <div class="story-box">
+      <p>
+        Out of all the people in the world, <strong>you have been specially chosen</strong>.
+        If you manage to overcome all these challenges, you will be ready to join
+        <strong>Sangeeta in 2027</strong>.
+      </p>
+      <br />
+      <p>
+        This will also reveal how well you know Sangeeta and whether or not you are truly
+        capable of becoming someone special to her.
+      </p>
+      <br />
+      <p>
+        <strong>So, play carefully</strong>—if you lose, you might miss the chance to become
+        a significant person in Sangeeta’s life.
+      </p>
+    </div>
+
+    <div>
+      <p class="warning">❤️ One wrong move could cost you everything. Are you ready?</p>
+    </div>
+
+    <button class="btn-start" onclick="goToRoleScreen()">Accept the Challenge</button>
+
+    <svg class="panda-corner" viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-label="Waving Panda">
+      <circle cx="32" cy="34" r="16" fill="#2b2126"/>
+      <circle cx="108" cy="34" r="16" fill="#2b2126"/>
+      <ellipse cx="70" cy="64" rx="45" ry="38" fill="#ffffff" stroke="#2b2126" stroke-width="3.5"/>
+      <path d="M98 30 L114 22 L110 38 Z" fill="#ff4d6d"/>
+      <path d="M98 30 L88 20 L84 35 Z" fill="#ff4d6d"/>
+      <circle cx="96" cy="30" r="4.5" fill="#d90429"/>
+      <ellipse cx="50" cy="62" rx="12" ry="15" transform="rotate(-15 50 62)" fill="#2b2126"/>
+      <ellipse cx="90" cy="62" rx="12" ry="15" transform="rotate(15 90 62)" fill="#2b2126"/>
+      <circle cx="51" cy="60" r="4.5" fill="#ffffff"/>
+      <circle cx="89" cy="60" r="4.5" fill="#ffffff"/>
+      <ellipse cx="36" cy="76" rx="8" ry="5" fill="#ff85a1" opacity="0.85"/>
+      <ellipse cx="104" cy="76" rx="8" ry="5" fill="#ff85a1" opacity="0.85"/>
+      <ellipse cx="70" cy="72" rx="5.5" ry="4" fill="#2b2126"/>
+      <path d="M62 80 Q70 87 78 80" fill="none" stroke="#2b2126" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="22" cy="86" rx="13" ry="10" transform="rotate(-35 22 86)" fill="#2b2126"/>
+    </svg>
+  </div>
+
+  <!-- SCREEN 2: NAME INPUT + ROLE SELECTION CHART -->
+  <div class="container hidden" id="role-page">
+    <svg class="panda-top" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" aria-label="Panda Asking">
+      <circle cx="48" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="152" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="48" cy="46" r="11" fill="#ff85a1"/>
+      <circle cx="152" cy="46" r="11" fill="#ff85a1"/>
+      <ellipse cx="100" cy="142" rx="52" ry="38" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="100" cy="84" rx="60" ry="50" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="74" cy="82" rx="17" ry="20" transform="rotate(-18 74 82)" fill="#2b2126"/>
+      <ellipse cx="126" cy="82" rx="17" ry="20" transform="rotate(18 126 82)" fill="#2b2126"/>
+      <circle cx="76" cy="80" r="6" fill="#ffffff"/>
+      <circle cx="124" cy="80" r="6" fill="#ffffff"/>
+      <ellipse cx="55" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="145" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="100" cy="96" rx="7" ry="5" fill="#2b2126"/>
+      <path d="M90 105 Q100 114 110 105" fill="none" stroke="#2b2126" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="162" y="42" font-family="Fredoka, sans-serif" font-size="34" font-weight="700" fill="#d90429">?</text>
+    </svg>
+
+    <div class="badge">Step 1 • Enter Name &amp; Choose Path</div>
+    <h1>Who Are You?</h1>
+
+    <div class="name-input-box">
+      <label class="name-label" for="player-name-input">Enter Your Name to Unlock Challenges:</label>
+      <input
+        type="text"
+        id="player-name-input"
+        class="name-input"
+        placeholder="Type your name here..."
+        maxlength="30"
+        oninput="handleNameInput()"
+      />
+    </div>
+
+    <div id="name-required-hint" class="name-hint">
+      🔒 Enter your name above to see the challenge options!
+    </div>
+
+    <!-- HIDDEN UNTIL USER ENTERS THEIR NAME -->
+    <div id="role-selection-area" class="hidden">
+      <p class="role-subtitle">
+        Now choose what kind of person you want to be in <strong>Sangeeta’s life</strong>:
+      </p>
+
+      <div class="role-chart">
+        <div class="role-card" onclick="selectRole('Brother', this)">
+          <div class="role-icon">🛡️</div>
+          <div class="role-title">Brother</div>
+          <div class="role-desc">Always there to protect, tease &amp; stand by her</div>
+        </div>
+
+        <div class="role-card" onclick="selectRole('Sister', this)">
+          <div class="role-icon">🌸</div>
+          <div class="role-title">Sister</div>
+          <div class="role-desc">Her forever secret-keeper &amp; partner-in-crime</div>
+        </div>
+
+        <div class="role-card" onclick="selectRole('Best Friend', this)">
+          <div class="role-icon">🐼</div>
+          <div class="role-title">Best Friend</div>
+          <div class="role-desc">Endless laughs, trust &amp; unforgettable memories</div>
+        </div>
+
+        <div class="role-card" id="love-role-card" onclick="selectRole('Love', this)">
+          <div class="role-icon">❤️</div>
+          <div class="role-title">Love</div>
+          <div class="role-desc">The special someone who truly holds her heart</div>
+        </div>
+      </div>
+
+      <div class="role-error-msg" id="role-error-msg"></div>
+
+      <button class="btn-start" id="confirm-role-btn" onclick="startChallenges()" disabled>
+        Confirm &amp; Start Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: 10-QUESTION QUIZ (NO LIVE SCORE SHOWN) -->
+  <div class="container hidden" id="game-page">
+    <svg class="panda-top" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" aria-label="Panda Cheering">
+      <circle cx="48" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="152" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="48" cy="46" r="11" fill="#ff85a1"/>
+      <circle cx="152" cy="46" r="11" fill="#ff85a1"/>
+      <ellipse cx="100" cy="142" rx="52" ry="38" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="100" cy="84" rx="60" ry="50" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="74" cy="82" rx="17" ry="20" transform="rotate(-18 74 82)" fill="#2b2126"/>
+      <ellipse cx="126" cy="82" rx="17" ry="20" transform="rotate(18 126 82)" fill="#2b2126"/>
+      <circle cx="76" cy="80" r="6" fill="#ffffff"/>
+      <circle cx="124" cy="80" r="6" fill="#ffffff"/>
+      <ellipse cx="55" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="145" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="100" cy="96" rx="7" ry="5" fill="#2b2126"/>
+      <path d="M90 105 Q100 114 110 105" fill="none" stroke="#2b2126" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="42" cy="120" rx="18" ry="12" transform="rotate(-40 42 120)" fill="#2b2126"/>
+      <ellipse cx="158" cy="120" rx="18" ry="12" transform="rotate(40 158 120)" fill="#2b2126"/>
+    </svg>
+
+    <div class="badge" id="chosen-role-badge">Challenge</div>
+
+    <div class="quiz-top-bar">
+      <span id="question-counter">Question 1 of 10</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <h2 class="question-text" id="question-text">Loading question...</h2>
+
+    <div class="challenge-options" id="options-container"></div>
+
+    <div class="feedback-msg" id="feedback-msg"></div>
+  </div>
+
+  <!-- SCREEN 4: FINAL RESULT (SCORE + SONG SHOWN AT THE END) -->
+  <div class="container hidden" id="result-page">
+    <svg class="panda-top" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" aria-label="Result Panda">
+      <circle cx="48" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="152" cy="46" r="24" fill="#2b2126"/>
+      <circle cx="48" cy="46" r="11" fill="#ff85a1"/>
+      <circle cx="152" cy="46" r="11" fill="#ff85a1"/>
+      <ellipse cx="100" cy="142" rx="52" ry="38" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="100" cy="84" rx="60" ry="50" fill="#ffffff" stroke="#2b2126" stroke-width="4"/>
+      <ellipse cx="74" cy="82" rx="17" ry="20" transform="rotate(-18 74 82)" fill="#2b2126"/>
+      <ellipse cx="126" cy="82" rx="17" ry="20" transform="rotate(18 126 82)" fill="#2b2126"/>
+      <circle cx="76" cy="80" r="6" fill="#ffffff"/>
+      <circle cx="124" cy="80" r="6" fill="#ffffff"/>
+      <ellipse cx="55" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="145" cy="98" rx="10" ry="6" fill="#ff85a1" opacity="0.8"/>
+      <ellipse cx="100" cy="96" rx="7" ry="5" fill="#2b2126"/>
+      <path d="M90 105 Q100 114 110 105" fill="none" stroke="#2b2126" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M100 162 C100 162 72 144 72 126 C72 116 80 110 89 110 C95 110 98 114 100 118 C102 114 105 110 111 110 C120 110 128 116 128 126 C128 144 100 162 100 162 Z" fill="#e63946" stroke="#ffffff" stroke-width="2.5"/>
+    </svg>
+
+    <div class="badge" id="result-badge">Result</div>
+    <h1 id="result-title">Well Done!</h1>
+
+    <div class="score-circle">
+      <span class="score-big" id="final-score">0/10</span>
+      <span class="score-small">FINAL SCORE</span>
+    </div>
+
+    <div class="story-box" id="result-message"></div>
+
+    <!-- YOUTUBE SONG PLAYER BOX -->
+    <div class="music-box hidden" id="music-box">
+      <div class="music-title" id="music-label">🎵 A Special Song for You!</div>
+      <div id="yt-player-container"></div>
+      <a id="yt-direct-link" class="btn-yt-link" href="#" target="_blank" rel="noopener noreferrer">
+        ▶ Open Song on YouTube
+      </a>
+    </div>
+
+    <button class="btn-start" onclick="restartGame()">Play Again</button>
+  </div>
+
+  <script>
+    // ========================================================
+    // ROLE-BASED WIN & LOSE YOUTUBE SONGS
+    // ========================================================
+    const roleSongs = {
+      "Brother": {
+        win: {
+          title: "Sang Rahiyo — Jasleen Royal",
+          url: "https://www.youtube.com/watch?v=DkTRLHXMw8k"
+        },
+        lose: {
+          title: "Safar — Bhuvan Bam (Popular Line)",
+          url: "https://www.youtube.com/watch?v=5GAQYlouVbs",
+          start: 40
+        }
+      },
+      "Sister": {
+        win: {
+          title: "Pal Pal Har Pal — Lage Raho Munna Bhai",
+          url: "https://www.youtube.com/watch?v=QJpUAlbQk9Y"
+        },
+        lose: {
+          title: "Rang Jo Lagyo — Atif Aslam & Shreya Ghoshal",
+          url: "https://www.youtube.com/watch?v=LlI1IkgP6BQ"
+        }
+      },
+      "Best Friend": {
+        win: {
+          title: "Girl I Need You — Arijit Singh",
+          url: "https://www.youtube.com/watch?v=ndNOhJ8CqrE"
+        },
+        lose: {
+          title: "Tera Yaar Hoon Main — Arijit Singh",
+          url: "https://www.youtube.com/watch?v=EatzcaVJRMs"
+        }
+      },
+      "Love": {
+        win: {
+          title: "Tum Ho Toh (15s Special Clip: In Haathon Mein Jabse...)",
+          url: "https://www.youtube.com/watch?v=7Acvwht7p5M",
+          start: 2,
+          end: 17
+        },
+        lose: {
+          title: "Tum Ho Toh (15s Special Clip: In Haathon Mein Jabse...)",
+          url: "https://www.youtube.com/watch?v=7Acvwht7p5M",
+          start: 2,
+          end: 17
+        }
+      }
+    };
+
+    // ========================================================
+    // 10 QUESTIONS PER ROLE (3 OPTIONS EACH: index 0=A, 1=B, 2=C)
+    // ========================================================
+    const questionSets = {
+      "Brother": [
+        { q: "What does she like most?", options: ["Shopping", "Eating", "Roaming"], answer: 1 },
+        { q: "Her favourite cartoon character?", options: ["Sheruu bhai", "Shinchan", "Doremon"], answer: 2 },
+        { q: "Her favourite pet?", options: ["Cat", "Butterfly", "Raj"], answer: 2 },
+        { q: "What does she hate most?", options: ["Bitter Gourd Juice", "Earthworm", "Both"], answer: 1 },
+        { q: "Her childhood favourite color?", options: ["Purple", "Pink", "Yellow"], answer: 2 },
+        { q: "If she gets a chance to go outside, she will go:", options: ["With friends", "Family", "Alone"], answer: 1 },
+        { q: "In her family, whom does she love most?", options: ["Her mom, dad", "Her sister", "Her pet"], answer: 2 },
+        { q: "What does she like to drink?", options: ["Tea", "Coffee", "Mango juice"], answer: 0 },
+        { q: "Her favourite song?", options: ["Jindagi Shawar Dun", "Mile Honge Radha Krishna", "Kal Ho Na Ho"], answer: 2 },
+        { q: "Who is your priority?", options: ["Your friend", "Your sister", "Behalf"], answer: 1 }
+      ],
+
+      "Sister": [
+        { q: "What does she like most?", options: ["Shopping", "Eating", "Roaming"], answer: 1 },
+        { q: "Her favourite cartoon character?", options: ["Sheruu bhai", "Shinchan", "Doremon"], answer: 2 },
+        { q: "Her favourite pet?", options: ["Cat", "Butterfly", "Don't like"], answer: 2 },
+        { q: "What does she hate most?", options: ["Bitter Gourd Juice", "Earthworm", "Both"], answer: 1 },
+        { q: "Her childhood favourite color?", options: ["Purple", "Pink", "Yellow"], answer: 2 },
+        { q: "If she gets a chance to go outside, she will go:", options: ["With friends", "Family", "Alone"], answer: 1 },
+        { q: "In winter, what does she like to eat?", options: ["Ice cream", "Panipuri", "Momos"], answer: 1 },
+        { q: "What does she like to drink?", options: ["Tea", "Coffee", "Mango juice"], answer: 0 },
+        { q: "Her favourite song?", options: ["Jindagi Shawar Dun", "Mile Honge Radha Krishna", "Kal Ho Na Ho"], answer: 2 },
+        { q: "Who is your priority?", options: ["Your friend", "Your sister", "Behalf"], answer: 1 }
+      ],
+
+      "Best Friend": [
+        { q: "What does she like most?", options: ["Shopping", "Eating", "Roaming"], answer: 1 },
+        { q: "Her favourite cartoon character?", options: ["Sheruu bhai", "Shinchan", "Doremon"], answer: 2 },
+        { q: "Her favourite pet?", options: ["Cat", "Butterfly", "Don't like"], answer: 2 },
+        { q: "What does she hate most?", options: ["Bitter Gourd Juice", "Earthworm", "Both"], answer: 1 },
+        { q: "How does she deal with critical situations?", options: ["Cry", "Sleep", "Eat"], answer: 0 },
+        { q: "If she gets a chance to go outside, what will she do?", options: ["Dharmik temples", "Abroad", "At first she asks her BF"], answer: 2 },
+        { q: "In winter, what does she like to eat?", options: ["Ice cream", "Panipuri", "Momos"], answer: 1 },
+        { q: "What does she like to drink?", options: ["Tea", "Coffee", "Mango juice"], answer: 0 },
+        { q: "Her favourite song?", options: ["Jindagi Shawar Dun", "Mile Honge Radha Krishna", "Kal Ho Na Ho"], answer: 2 },
+        { q: "Who is your priority?", options: ["Your friend", "Your sister", "Behalf"], answer: 0 }
+      ],
+
+      "Love": [
+        { q: "What does she like most?", options: ["Shopping", "Eating", "Roaming"], answer: 1 },
+        { q: "Her favourite cartoon character?", options: ["Sheruu bhai", "Shinchan", "Doremon"], answer: 2 },
+        { q: "Her favourite pet?", options: ["Cat", "Butterfly", "Don't like"], answer: 2 },
+        { q: "What does she hate most?", options: ["Bitter Gourd Juice", "Earthworm", "Both"], answer: 1 },
+        { q: "How does she deal with critical situations?", options: ["Cry", "Sleep", "Eat"], answer: 0 },
+        { q: "Who is her favourite singer?", options: ["Arijit Singh", "Taylor Swift", "Of course me"], answer: 2 },
+        { q: "In winter, what does she like to eat?", options: ["Ice cream", "Panipuri", "Momos"], answer: 1 },
+        { q: "What does she like to drink?", options: ["Tea", "Sprite", "Mango juice"], answer: 1 },
+        { q: "Her favourite song?", options: ["No one, depends on her mood", "Mile Honge Radha Krishna", "Kal Ho Na Ho"], answer: 0 },
+        { q: "Who is your priority?", options: ["Your friend", "Your family", "Behalf"], answer: 2 }
+      ]
+    };
+
+    let playerName = "";
+    let chosenRole = "";
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let isAnswering = false;
+
+    function isSpecialUser(nameStr) {
+      return /\bnikhil\b/i.test((nameStr || "").trim());
+    }
+
+    function extractYouTubeId(url) {
+      const match = (url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function goToRoleScreen() {
+      document.getElementById("intro-page").classList.add("hidden");
+      document.getElementById("role-page").classList.remove("hidden");
+    }
+
+    function handleNameInput() {
+      const nameVal = document.getElementById("player-name-input").value.trim();
+      const roleArea = document.getElementById("role-selection-area");
+      const nameHint = document.getElementById("name-required-hint");
+      const loveCard = document.getElementById("love-role-card");
+      const errorMsg = document.getElementById("role-error-msg");
+
+      if (nameVal.length === 0) {
+        roleArea.classList.add("hidden");
+        nameHint.classList.remove("hidden");
+        chosenRole = "";
+        document.querySelectorAll(".role-card").forEach(c => c.classList.remove("selected"));
+        errorMsg.textContent = "";
+        updateConfirmButton();
+        return;
+      }
+
+      nameHint.classList.add("hidden");
+      roleArea.classList.remove("hidden");
+
+      if (chosenRole === "Love" && !isSpecialUser(nameVal)) {
+        chosenRole = "";
+        loveCard.classList.remove("selected");
+      }
+
+      if (isSpecialUser(nameVal)) {
+        errorMsg.textContent = "";
+      }
+
+      updateConfirmButton();
+    }
+
+    function selectRole(role, cardElement) {
+      const nameVal = document.getElementById("player-name-input").value.trim();
+      const errorMsg = document.getElementById("role-error-msg");
+
+      if (nameVal.length === 0) return;
+
+      if (role === "Love" && !isSpecialUser(nameVal)) {
+        cardElement.classList.remove("shake");
+        void cardElement.offsetWidth;
+        cardElement.classList.add("shake");
+        errorMsg.textContent = "🔒 This is not for everyone! Please choose another option.";
+        return;
+      }
+
+      errorMsg.textContent = "";
+      chosenRole = role;
+      document.querySelectorAll(".role-card").forEach(c => c.classList.remove("selected"));
+      cardElement.classList.add("selected");
+      updateConfirmButton();
+    }
+
+    function updateConfirmButton() {
+      const nameVal = document.getElementById("player-name-input").value.trim();
+      const btn = document.getElementById("confirm-role-btn");
+      const validLove = (chosenRole !== "Love" || isSpecialUser(nameVal));
+      btn.disabled = !(nameVal.length > 0 && chosenRole !== "" && validLove);
+    }
+
+    function startChallenges() {
+      const nameVal = document.getElementById("player-name-input").value.trim();
+      if (!nameVal || !chosenRole) return;
+      if (chosenRole === "Love" && !isSpecialUser(nameVal)) return;
+
+      playerName = nameVal;
+      currentQuestions = questionSets[chosenRole];
+      currentIndex = 0;
+      score = 0;
+
+      document.getElementById("role-page").classList.add("hidden");
+      document.getElementById("game-page").classList.remove("hidden");
+      document.getElementById("chosen-role-badge").textContent = `${playerName} • ${chosenRole} Challenge`;
+
+      loadQuestion();
+    }
+
+    function dodgeWrongOption(btn) {
+      const moveX = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 55) + 25);
+      const moveY = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 14) + 6);
+      btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+
+      const feedback = document.getElementById("feedback-msg");
+      feedback.style.color = "#d90429";
+      feedback.textContent = "😜 Nice try! You can't click the wrong option on Question 10!";
+    }
+
+    function loadQuestion() {
+      isAnswering = false;
+      const qData = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("question-counter").textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById("question-text").textContent = qData.q;
+      document.getElementById("feedback-msg").textContent = "";
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      const letters = ["A", "B", "C"];
+      const blockWrongOnQ10 = (currentIndex === 9 && isSpecialUser(playerName));
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+
+        if (blockWrongOnQ10 && idx !== qData.answer) {
+          btn.classList.add("locked-dodge");
+          btn.addEventListener("mouseenter", () => dodgeWrongOption(btn));
+          btn.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            dodgeWrongOption(btn);
+          }, { passive: false });
+          btn.onclick = (e) => {
+            e.preventDefault();
+            dodgeWrongOption(btn);
+          };
+        } else {
+          btn.onclick = () => checkAnswer(idx, btn);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex, clickedBtn) {
+      const qData = currentQuestions[currentIndex];
+
+      if (currentIndex === 9 && isSpecialUser(playerName) && selectedIndex !== qData.answer) {
+        dodgeWrongOption(clickedBtn);
+        return;
+      }
+
+      if (isAnswering) return;
+      isAnswering = true;
+
+      const allBtns = document.querySelectorAll("#options-container .option-btn");
+      allBtns.forEach(b => {
+        b.disabled = true;
+        b.style.transform = "";
+      });
+
+      const feedback = document.getElementById("feedback-msg");
+
+      if (selectedIndex === qData.answer) {
+        score++;
+        clickedBtn.classList.add("correct");
+        feedback.style.color = "#128a49";
+        feedback.textContent = "✅ Right Answer! Panda is proud of you! 🐼";
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[qData.answer].classList.add("correct");
+        feedback.style.color = "#d90429";
+        feedback.textContent = `❌ Oops! Correct answer: ${qData.options[qData.answer]}`;
+      }
+
+      setTimeout(() => {
+        currentIndex++;
+        if (currentIndex < currentQuestions.length) {
+          loadQuestion();
+        } else {
+          showResult();
+        }
+      }, 1150);
+    }
+
+    function showResult() {
+      document.getElementById("game-page").classList.add("hidden");
+      document.getElementById("result-page").classList.remove("hidden");
+
+      const total = currentQuestions.length;
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+
+      const passed = score >= 7;
+      const isNikhil = isSpecialUser(playerName);
+      const badge = document.getElementById("result-badge");
+      const title = document.getElementById("result-title");
+      const msg = document.getElementById("result-message");
+
+      if (passed) {
+        badge.textContent = "Challenge Passed • 2027 Unlocked!";
+        title.textContent = `You Passed, ${playerName}! 🎉`;
+        msg.innerHTML = `
+          <p>
+            Amazing, <strong>${playerName}</strong>! You truly know <strong>Sangeeta</strong> well!
+            With a score of <strong>${score} out of ${total}</strong>, you have proven yourself worthy
+            to join her in <strong>2027</strong> as her special <strong>${chosenRole}</strong>! 🐼❤️
+          </p>
+        `;
+      } else if (isNikhil) {
+        // Special loving message if Nikhil loses
+        badge.textContent = "Forever Special ❤️";
+        title.textContent = `Hey ${playerName}... ❤️`;
+        msg.innerHTML = `
+          <p>
+            The fact that you are alive doesn't fully capture just how special you are to me,
+            or what you truly mean to me. You will always remain special to me—this is just a
+            fun game. <strong>love you baby</strong> ❤️🐼
+          </p>
+        `;
+      } else {
+        badge.textContent = "Challenge Failed";
+        title.textContent = `So Close, ${playerName}... 💔`;
+        msg.innerHTML = `
+          <p>
+            You scored <strong>${score} out of ${total}</strong> (you needed at least <strong>7</strong>).
+            Remember the warning: you might miss your chance to become a significant
+            <strong>${chosenRole}</strong> in <strong>Sangeeta’s life</strong>!
+            Learn more about her and try again carefully.
+          </p>
+        `;
+      }
+
+      // Play Role-specific Win or Lose YouTube Song
+      const songConfig = roleSongs[chosenRole];
+      const songObj = songConfig ? (passed ? songConfig.win : songConfig.lose) : null;
+      const musicBox = document.getElementById("music-box");
+      const ytContainer = document.getElementById("yt-player-container");
+      const ytDirectLink = document.getElementById("yt-direct-link");
+      const musicLabel = document.getElementById("music-label");
+
+      if (songObj && songObj.url) {
+        const videoId = extractYouTubeId(songObj.url);
+        musicBox.classList.remove("hidden");
+        musicLabel.textContent = `🎵 ${songObj.title}`;
+
+        let directUrl = songObj.url;
+        if (songObj.start !== undefined) {
+          directUrl += (directUrl.includes("?") ? "&" : "?") + `t=${songObj.start}s`;
+        }
+        ytDirectLink.href = directUrl;
+
+        if (videoId) {
+          let embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+          if (songObj.start !== undefined) embedUrl += `&start=${songObj.start}`;
+          if (songObj.end !== undefined) embedUrl += `&end=${songObj.end}`;
+          ytContainer.innerHTML = `<iframe class="yt-frame" src="${embedUrl}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else {
+          ytContainer.innerHTML = "";
+        }
+      } else {
+        musicBox.classList.add("hidden");
+        ytContainer.innerHTML = "";
+      }
+    }
+
+    function restartGame() {
+      document.getElementById("yt-player-container").innerHTML = "";
+
+      playerName = "";
+      chosenRole = "";
+      document.getElementById("player-name-input").value = "";
+      document.getElementById("role-selection-area").classList.add("hidden");
+      document.getElementById("name-required-hint").classList.remove("hidden");
+      document.querySelectorAll(".role-card").forEach(c => c.classList.remove("selected"));
+      document.getElementById("role-error-msg").textContent = "";
+      document.getElementById("confirm-role-btn").disabled = true;
+
+      document.getElementById("result-page").classList.add("hidden");
+      document.getElementById("intro-page").classList.remove("hidden");
+    }
+
+    // Floating Pink & Red Hearts Background
+    const canvas = document.getElementById("hearts-bg");
+    const ctx = canvas.getContext("2d");
+    let hearts = [];
+    const heartColors = ["#ff4d6d", "#ff85a1", "#e63946", "#ffffff"];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 32; i++) {
+      hearts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 10 + 8,
+        speed: Math.random() * 0.6 + 0.3,
+        alpha: Math.random() * 0.45 + 0.25,
+        color: heartColors[Math.floor(Math.random() * heartColors.length)]
+      });
+    }
+
+    function drawHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(x, y + topCurveHeight);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.1, x, y + size);
+      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.1, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hearts.forEach(h => {
+        drawHeart(h.x, h.y, h.size, h.color, h.alpha);
+        h.y -= h.speed;
+        if (h.y < -20) {
+          h.y = canvas.height + 20;
+          h.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(animateHearts);
+    }
+    animateHearts();
+  </script>
+</body>
+</html>
